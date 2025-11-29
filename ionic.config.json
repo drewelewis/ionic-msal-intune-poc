@@ -1,0 +1,7 @@
+{
+  "name": "ionic-msal-intune-poc",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

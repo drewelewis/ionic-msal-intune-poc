@@ -1,0 +1,51 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Azure Storage Browser</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="login-container">
+    <div class="logo-section">
+      <ion-icon name="cloud-outline" class="large-icon"></ion-icon>
+      <h1>Azure Storage Browser</h1>
+      <p>Secure access with Microsoft authentication</p>
+    </div>
+
+    <ion-card>
+      <ion-card-content>
+        <ion-button expand="block" (click)="login()" size="large">
+          <ion-icon slot="start" name="log-in-outline"></ion-icon>
+          Sign in with Microsoft
+        </ion-button>
+
+        <ion-note class="ion-text-center ion-margin-top" *ngIf="isIntuneManaged">
+          <ion-icon name="shield-checkmark-outline"></ion-icon>
+          This app is protected by Microsoft Intune
+        </ion-note>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="features ion-margin-top">
+      <h3>Features:</h3>
+      <ion-list>
+        <ion-item lines="none">
+          <ion-icon name="checkmark-circle" slot="start" color="success"></ion-icon>
+          <ion-label>Browse Azure Storage containers</ion-label>
+        </ion-item>
+        <ion-item lines="none">
+          <ion-icon name="checkmark-circle" slot="start" color="success"></ion-icon>
+          <ion-label>View and download blobs</ion-label>
+        </ion-item>
+        <ion-item lines="none">
+          <ion-icon name="checkmark-circle" slot="start" color="success"></ion-icon>
+          <ion-label>Secure MSAL authentication</ion-label>
+        </ion-item>
+        <ion-item lines="none">
+          <ion-icon name="checkmark-circle" slot="start" color="success"></ion-icon>
+          <ion-label>Intune app protection</ion-label>
+        </ion-item>
+      </ion-list>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,58 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Blobs</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="loadBlobs()">
+        <ion-icon slot="icon-only" name="refresh"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="refreshBlobs($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <ion-card class="ion-margin">
+    <ion-card-header>
+      <ion-card-subtitle>{{ accountName }}</ion-card-subtitle>
+      <ion-card-title>{{ containerName }}</ion-card-title>
+    </ion-card-header>
+  </ion-card>
+
+  <div *ngIf="!isLoading && blobs.length === 0" class="empty-state">
+    <ion-icon name="document-outline" class="large-icon"></ion-icon>
+    <h2>No blobs found</h2>
+    <p>This container is empty.</p>
+  </div>
+
+  <ion-list *ngIf="blobs.length > 0">
+    <ion-item 
+      *ngFor="let blob of blobs" 
+      button 
+      (click)="viewBlobDetails(blob)"
+      detail>
+      <ion-icon name="document" slot="start" color="secondary"></ion-icon>
+      <ion-label>
+        <h2>{{ blob.name }}</h2>
+        <p>{{ formatFileSize(blob.size) }}</p>
+        <p *ngIf="blob.contentType" class="content-type">{{ blob.contentType }}</p>
+      </ion-label>
+      <ion-note slot="end" *ngIf="blob.lastModified">
+        {{ blob.lastModified | date:'short' }}
+      </ion-note>
+    </ion-item>
+  </ion-list>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed" *ngIf="blobs.length > 0">
+    <ion-fab-button color="tertiary">
+      <ion-icon name="information-circle"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

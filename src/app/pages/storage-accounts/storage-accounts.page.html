@@ -1,0 +1,63 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Storage Accounts</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Welcome, {{ userEmail }}</ion-card-title>
+      <ion-card-subtitle>Connect to an Azure Storage Account</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-item>
+        <ion-label position="stacked">Storage Account Name</ion-label>
+        <ion-input 
+          [(ngModel)]="accountName" 
+          placeholder="mystorageaccount"
+          type="text"
+          (keyup.enter)="connectToAccount()">
+        </ion-input>
+      </ion-item>
+
+      <ion-button 
+        expand="block" 
+        (click)="connectToAccount()" 
+        class="ion-margin-top"
+        [disabled]="!accountName.trim()">
+        <ion-icon slot="start" name="link-outline"></ion-icon>
+        Connect
+      </ion-button>
+
+      <ion-note class="ion-margin-top">
+        Enter the name of your Azure Storage Account (without .blob.core.windows.net)
+      </ion-note>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>How to use</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ol>
+        <li>Enter your Azure Storage Account name</li>
+        <li>Click Connect to authenticate and view containers</li>
+        <li>Browse through containers and blobs</li>
+        <li>View blob details and download files</li>
+      </ol>
+      
+      <ion-note>
+        <ion-icon name="information-circle-outline"></ion-icon>
+        Make sure you have the appropriate permissions to access the storage account.
+      </ion-note>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
